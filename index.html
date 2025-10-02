@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .range_block {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(90deg, rgb(255, 82, 82), rgb(189, 251, 106), rgb(255, 82, 82));
+        }
+    </style>
+  </head>
+  <body data-bs-theme="dark">
+    <div class="container">
+        <h1 class="mt-3 mb-3 text-center">Калькулятор BMI 🌭</h1>
+        <div class="mb-3">
+            <label class="form-label">Вес</label>
+            <input onkeyup="calculationBMI()" placeholder="кг" type="number" class="form-control" id="weight">
+            <div class="form-text">Введите ваш вес</div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Рост</label>
+            <input onkeyup="calculationBMI()" placeholder="см"type="number" class="form-control" id="height">
+            <div class="form-text">Введите ваш рост</div>
+        </div>
+        <div class="mb-3">
+            <div class="range_block"></div>
+            <input value="50" min="0" max="100" type="range" class="form-range" id="disabledRange" disabled>
+        </div>
+        <div class="card p-3 mb-3">
+            <h3 id="displayText" class="text-center">Добрый день!</h3>
+        </div>
+        <div class="mb-3">
+            <button type="button" class="btn btn-outline-primary">Сменить тему</button>
+        </div>
+    </div>
+    <script>
+    const inputWeignt = document.getElementById("weight");
+    const inputHeignt = document.getElementById("height");
+    const displayBMI = document.getElementById("disabledRange");
+    const displayText = document.getElementById("displayText");
+    const changeButtonTheme = document.getElementById("changeTheme");
+
+    changeButtonTheme.addEventListener("click", () => {
+        const bodyCurrentTheme = document.body.getAttribute("data-bs-theme");
+        if(bodyCurrentTheme === "dark") document.body.setAttribute("data-bs-theme", "light");
+        else if(bodyCurrentTheme === "light") document.body.setAttribute("data-bs-theme", "dark");
+        });
+   
+
+    function getValue(BMI) {
+        if(BMI < 18.5) {
+            displayBMI.value = 5;
+            return "Недостаточный вес";
+        } else if(BMI >= 18.5 && BMI <= 24.9) {
+            displayBMI.value = 50;
+            return "Здоровый вес";
+        } else if(BMI >= 25 && BMI <= 29.9) {
+            displayBMI.value = 85;
+            return "Избыточный вес";
+        } else if(BMI >= 30) {
+        displayBMI.value = 100;
+        return "Ожирение";
+    }
+}
+
+    function calculationBMI() {
+       const weight = inputWeignt.value;
+       const hight = inputHeignt.value / 100; 
+
+       if(weight > 0 && hight > 0) {
+        const BMI = weight / (hight * hight);
+        displayText.innerHTML = getValue(BMI);
+        console.log(weight,hight);
+        console.log(BMI);
+       }
+    }
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>
